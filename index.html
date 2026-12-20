@@ -417,7 +417,7 @@
             <div id="data-testo">Caricamento data...</div>
             <div id="santi-testo">Recupero santo del giorno...</div>
             <div class="orari-notice">
-                ⏰ Orari: <b>Pranzo entro le 10:00</b> | <b>Cena entro le 16:00</b>
+                ⏰ Orari: <b>Pranzo entro le 09:00</b> | <b>Cena entro le 09:00</b>
             </div>
         </div>
 
@@ -716,8 +716,8 @@
     function generaMenuOspiti(rowsPranzo, rowsCena) {
         const oraAttuale = new Date().getHours();
 
-        const pranzoScaduto = oraAttuale >= 10;
-        const cenaScaduta = oraAttuale >= 16;
+        const pranzoScaduto = oraAttuale >= 9;
+        const cenaScaduta = oraAttuale >= 9;
 
         let html = '';
 
@@ -725,7 +725,7 @@
         <div class="meal-block ${pranzoScaduto ? 'disabled-meal' : ''}" data-meal="pranzo">
             <div class="meal-header">
                 <span>Pranzo</span>
-                ${pranzoScaduto ? '<span class="expired-badge">Prenotazioni chiuse (dopo le 10:00)</span>' : ''}
+                ${pranzoScaduto ? '<span class="expired-badge">Prenotazioni chiuse (dopo le 09:00)</span>' : ''}
             </div>
             ${costruisciSezioneServizio(rowsPranzo, 'pranzo', pranzoScaduto)}
             <div class="field" style="margin-top: 1rem;">
@@ -738,7 +738,7 @@
         <div class="meal-block ${cenaScaduta ? 'disabled-meal' : ''}" data-meal="cena">
             <div class="meal-header">
                 <span>Cena</span>
-                ${cenaScaduta ? '<span class="expired-badge">Prenotazioni chiuse (dopo le 16:00)</span>' : ''}
+                ${cenaScaduta ? '<span class="expired-badge">Prenotazioni chiuse (dopo le 09:00)</span>' : ''}
             </div>
             ${costruisciSezioneServizio(rowsCena, 'cena', cenaScaduta)}
             <div class="field" style="margin-top: 1rem;">
